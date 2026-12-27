@@ -66,7 +66,7 @@ h3 {
 a {
   color: inherit;
 }
-button, input {
+button, input, textarea {
   font: inherit;
   color: inherit;
 }
@@ -207,14 +207,14 @@ section {
 }
 .topnav .wrap {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   justify-content: space-between;
 }
 .topnav a {
   display: flex;
   align-items: center;
   min-height: var(--nav-h);
-  padding-inline: 6px;
+  padding-inline: 4px;
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 550;
@@ -315,6 +315,203 @@ h1 {
 .kpis dt span {
   display: block;
   color: var(--muted);
+}
+
+/* Notes for Guacamole */
+.notes {
+  margin-top: 24px;
+  padding: 16px;
+}
+.notes-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 16px;
+}
+.notes-head .summary {
+  grid-column: 1 / -1;
+}
+.notes-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 0;
+}
+.count {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--cyan);
+  font: 600 12.5px/1.6 var(--mono);
+  text-align: center;
+}
+.refresh {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 11px;
+  font-size: 13.5px;
+}
+.refresh span {
+  display: none;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.notes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.composer {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.composer .pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.composer .pills button {
+  min-height: 40px;
+  padding: 0 8px;
+  background: var(--raised);
+}
+.composer .pills button[aria-pressed='true'] {
+  background: rgba(34, 211, 238, 0.14);
+}
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 124px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+  resize: vertical;
+}
+.composer textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.composer .btn {
+  min-height: 48px;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+.toast {
+  padding: 11px 14px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.toast.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.12);
+  color: #a7f3d0;
+}
+.toast.error {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fecaca;
+}
+.notes-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.note-list {
+  max-height: 520px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+.note-list li {
+  padding: 14px 4px 14px 0;
+}
+.note-list li + li {
+  border-top: 1px solid var(--line);
+}
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.note-meta .tag {
+  overflow-wrap: anywhere;
+}
+.author {
+  font-weight: 600;
+}
+.author.guacamole {
+  color: #a3e635;
+}
+.chip {
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 15%, transparent);
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip.new { --tone: var(--cyan); }
+.chip.picked-up { --tone: var(--amber); }
+.chip.shipped { --tone: var(--emerald); }
+.note-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.note-reply {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(163, 230, 53, 0.25);
+  border-radius: 10px;
+  background: rgba(163, 230, 53, 0.07);
+}
+.note-reply h4 {
+  margin-bottom: 3px;
+  color: #a3e635;
+  font-size: 13px;
+  font-weight: 600;
+}
+.note-reply .note-text {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.notes-empty {
+  padding: 32px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  text-align: center;
+}
+.skeletons {
+  display: grid;
+  gap: 12px;
+}
+.skeletons div {
+  height: 76px;
+  border-radius: 10px;
+  background: var(--raised);
+  animation: fade 1.2s ease-in-out infinite alternate;
+}
+@keyframes fade {
+  to { opacity: 0.45; }
 }
 
 /* Filter and search */
@@ -809,6 +1006,23 @@ h1 {
   font-size: 13px;
 }
 
+@media (min-width: 560px) {
+  .refresh span {
+    display: inline;
+  }
+  .composer .pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .notes {
+    padding: 24px;
+  }
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
 @media (min-width: 720px) {
   .topnav .wrap {
     justify-content: start;
@@ -867,8 +1081,8 @@ h1 {
   }
 }
 @media (hover: hover) {
-  .btn:hover { background: #1e2b47; }
-  .btn.primary:hover { background: #67e3f5; border-color: #67e3f5; }
+  .btn:hover:not(:disabled) { background: #1e2b47; }
+  .btn.primary:hover:not(:disabled) { background: #67e3f5; border-color: #67e3f5; }
   .pills button:hover, .topnav a:hover, .feed a:hover { color: var(--cyan); }
   .round:hover { background: rgba(7, 11, 20, 0.95); }
   .thumbs button:hover { opacity: 1; }

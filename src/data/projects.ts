@@ -109,7 +109,7 @@ export const site = {
   title: "Mo's Games & Side Projects Hub",
   subtitle:
     'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
-  lastUpdated: 'Dec 26, 2026 · 5:15 PM PT',
+  lastUpdated: 'Dec 26, 2026 · 5:25 PM PT',
   missionControl: {
     label: 'Don Howard Mission Control',
     url: 'https://donhoward-mission-control.vercel.app',
@@ -400,10 +400,10 @@ export const queue: QueueItem[] = [
   {
     id: 'higgsfield-pipeline',
     name: 'Higgsfield Unlimited Generations Pipeline',
-    status: 'Audit Queued',
+    status: 'Trailer Tonight',
     tone: 'queued',
     summary:
-      'Check recent chats and Higgsfield setup to put unlimited generations to work for game trailers & social clips.',
+      '0-credit 9:16 Anime Studio trailer for ECHOTIDE kicking off tonight. 15 finished 45s 1080p Anime Studio clips queued with @TikTok Manager for Jan 3+.',
   },
 ]
 
@@ -499,7 +499,8 @@ export const modelUsage: ModelUsage[] = [
     id: 'higgsfield',
     name: 'Higgsfield Generations',
     meters: [],
-    statusText: "Ready for Tonight's Audit",
-    detail: 'Unlimited generations slot for game teasers & viral clips.',
+    statusText: '1,228.5 Ultra credits untouched',
+    detail:
+      'Recent 45s 1080p Anime Studio & Seedance 2.6 runs billed at 0 credits. 15 finished 45s 1080p Anime Studio clips queued with @TikTok Manager for Jan 3+. 0-credit 9:16 ECHOTIDE trailer kicking off tonight.',
   },
 ]

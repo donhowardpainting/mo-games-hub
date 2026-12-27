@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CompactCard, FlagshipCard, Status } from './components/GameCards'
 import { Icon } from './components/Icon'
+import { NotesBoard } from './components/NotesBoard'
 import { activeBuild, feed, filters, games, kpis, modelUsage, queue, site } from './data/projects'
 import type { Filter, Game, QueueItem } from './data/projects'
 
@@ -61,6 +62,7 @@ export default function App() {
     <>
       <nav className="topnav" aria-label="Sections">
         <div className="wrap">
+          <a href="#notes">Notes</a>
           <a href="#games">Games</a>
           {/* The queue is hidden under some filters, so reset them before jumping to it. */}
           <a
@@ -125,6 +127,8 @@ export default function App() {
             </div>
           ))}
         </dl>
+
+        <NotesBoard />
 
         <div id="games" className="controls">
           <div className="pills" role="group" aria-label="Filter by category">
