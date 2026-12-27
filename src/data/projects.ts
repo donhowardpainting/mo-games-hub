@@ -109,7 +109,7 @@ export const site = {
   title: "Mo's Games & Side Projects Hub",
   subtitle:
     'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
-  lastUpdated: 'Dec 26, 2026 · 7:10 PM PT',
+  lastUpdated: 'Dec 26, 2026 · 10:00 PM PT',
   missionControl: {
     label: 'Don Howard Mission Control',
     url: 'https://donhoward-mission-control.vercel.app',
@@ -132,18 +132,22 @@ export const games: Game[] = [
     id: 'echotide',
     name: 'ECHOTIDE',
     summary:
-      'Swim as a dolphin, pull off breach flips and tricks, become orcas, sharks, birds and butterflies, and travel 7 playable scales across 5 countries from a 1.4M km star down to a 0.3 nm atom.',
+      'Swim as a dolphin, dash and pull off breach flips, become octopus, squid, giant squid, orcas, sharks, birds and butterflies, and travel 7 playable scales across 5 countries from a 1.4M km star down to a 0.3 nm atom.',
     liveUrl: 'https://echotide-dolphin.vercel.app',
     repoUrl: 'https://github.com/donhowardpainting/echotide-dolphin',
     category: '3D & Scale Worlds',
     active: true,
-    status: 'v2 Live',
+    status: 'v3 Live',
     tone: 'live',
     model: OPUS,
-    playwright: '33/33 Local · Live 200, 0 errors',
-    bundle: '236.27 kB gzip',
-    buildTime: 'v2 ~1 h 44 min',
+    playwright: '49/49 Local · Live 200',
+    bundle: '246.91 kB gzip',
+    buildTime: 'v3 ~2 h',
     screenshots: [
+      { src: '/shots/echotide-v3-desktop-octopus-ink.webp', caption: 'v3: Octopus on the seabed laying a lingering ink cloud' },
+      { src: '/shots/echotide-v3-desktop-giant-squid.webp', caption: 'v3: Giant squid with glowing spots patrolling the canyon' },
+      { src: '/shots/echotide-v3-desktop-dash-trail.webp', caption: 'v3: Dash with speed streaks and camera kick' },
+      { src: '/shots/echotide-v3-mobile-octopus.webp', caption: 'v3 mobile: Octopus with Dash, Boost and Ink cloud buttons' },
       { src: '/shots/echotide-v2-flip.webp', caption: 'v2: Dolphin backflip over the Bahamas island and lighthouse' },
       { src: '/shots/echotide-v2-orca.webp', caption: 'v2: Orca pod with calf, with a shark passing behind' },
       { src: '/shots/echotide-v2-planet.webp', caption: 'v2: Ocean Planet beacons for Bahamas, Japan, Norway, Brazil and Australia' },
@@ -153,6 +157,18 @@ export const games: Game[] = [
       { src: '/shots/echotide-cosmic.webp', caption: 'Cosmic scale — Ocean Planet & Star (1.4M km)' },
     ],
     changelog: [
+      {
+        version: 'v3.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: [
+          "From Mo's phone feedback: reworked dolphin & crab controls (camera-relative steering, smooth turns, 8-way crab scuttle)",
+          'Dash for every ocean form: Shift / Space on desktop, Dash button on mobile, cooldown ring, trails and sound',
+          'New playable forms: Octopus (seabed crawl + ink cloud), Squid (jet pulses), Giant Squid (glowing deep-sea jet burst)',
+          'Fading control hints for desktop and mobile; Dash button placed with no HUD overlap at 390x844',
+          'Built by Claude Opus 5.6 Medium in ~2 h (7:55–9:56 PM PT); 49/49 Playwright tests (33 existing + 16 new)',
+        ],
+      },
       {
         version: 'v2.0',
         state: 'Shipped',
@@ -364,20 +380,20 @@ export const games: Game[] = [
 
 export const kpis: Kpi[] = [
   { value: String(games.length), label: 'Live Playable Games' },
-  { value: '0', label: 'Active Builds', detail: 'ECHOTIDE v2 shipped' },
+  { value: '0', label: 'Active Builds', detail: 'ECHOTIDE v3 shipped' },
   { value: '41 / 41', label: 'Live Playwright Tests Passing', detail: 'Wave 2 3D worlds' },
-  { value: '5%', label: 'Claude Weekly Usage', detail: 'Massive runway' },
+  { value: '6%', label: 'Claude Weekly Usage', detail: 'Massive runway' },
 ]
 
 export const queue: QueueItem[] = [
   {
-    id: 'echotide-v2',
-    name: 'ECHOTIDE v2 Upgrade',
-    status: 'v2 Live',
+    id: 'echotide-v3',
+    name: 'ECHOTIDE v3 Upgrade',
+    status: 'v3 Live',
     tone: 'live',
     model: OPUS,
     summary:
-      'Dolphin flips, orca pods, sharks, ocean-to-land & insects, flying birds, multi-country globe travel, fluid mobile controls.',
+      'Better dolphin & crab controls, Dash for every form, and new Octopus, Squid and Giant Squid forms, straight from Mo’s feedback.',
   },
   {
     id: 'hourly-loop',
@@ -399,6 +415,16 @@ export const queue: QueueItem[] = [
 
 /** Newest first. */
 export const feed: FeedEntry[] = [
+  {
+    id: 'echotide-v3-live',
+    title: 'ECHOTIDE v3 live',
+    detail:
+      'Camera-relative dolphin & crab controls, Dash on every form, and new Octopus, Squid and Giant Squid. Built by Claude Opus 5.6 Medium; 49/49 Playwright.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://echotide-dolphin.vercel.app',
+  },
   {
     id: 'hourly-cadence',
     title: 'Hourly upgrade cadence',
@@ -476,8 +502,8 @@ export const modelUsage: ModelUsage[] = [
     name: OPUS,
     role: 'Primary Builder',
     meters: [
-      { label: 'Session', usedPercent: 18, value: '18% used', note: 'Resets 7:10 PM PT' },
-      { label: 'Weekly', usedPercent: 5, value: '5% used', note: 'Resets Jan 1, 9:00 AM PT' },
+      { label: 'Session', usedPercent: 4, value: '4% used', note: 'Resets 12:50 AM PT' },
+      { label: 'Weekly', usedPercent: 6, value: '6% used', note: 'Resets Jan 1, 9:00 AM PT' },
     ],
   },
   {
