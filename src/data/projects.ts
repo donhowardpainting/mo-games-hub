@@ -109,7 +109,7 @@ export const site = {
   title: "Mo's Games & Side Projects Hub",
   subtitle:
     'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
-  lastUpdated: 'Dec 26, 2026 · 10:55 PM PT',
+  lastUpdated: 'Dec 27, 2026 · 2:05 AM PT',
   missionControl: {
     label: 'Don Howard Mission Control',
     url: 'https://donhoward-mission-control.vercel.app',
@@ -137,13 +137,17 @@ export const games: Game[] = [
     repoUrl: 'https://github.com/donhowardpainting/echotide-dolphin',
     category: '3D & Scale Worlds',
     active: true,
-    status: 'v3 Live',
+    status: 'v4 Live',
     tone: 'live',
     model: OPUS,
-    playwright: '49/49 Local · Live 200',
-    bundle: '246.91 kB gzip',
-    buildTime: 'v3 ~2 h',
+    playwright: '60/60 Local · Live 200',
+    bundle: '261.59 kB gzip',
+    buildTime: 'v4 2 h 5 min',
     screenshots: [
+      { src: '/shots/echotide-v4-desktop-ocean-graphics.webp', caption: 'v4: Upgraded reef light, sunbeams and caustics over the dolphin' },
+      { src: '/shots/echotide-v4-desktop-creature-history.webp', caption: 'v4: Right-side creature history, live, with the current form marked' },
+      { src: '/shots/echotide-v4-desktop-orca-pod-defense.webp', caption: 'v4: Orca pod defending its calf from a reef shark' },
+      { src: '/shots/echotide-v4-mobile-hud-history.webp', caption: 'v4 mobile: History pill and Bite button, clear of the touch controls' },
       { src: '/shots/echotide-v3-desktop-octopus-ink.webp', caption: 'v3: Octopus on the seabed laying a lingering ink cloud' },
       { src: '/shots/echotide-v3-desktop-giant-squid.webp', caption: 'v3: Giant squid with glowing spots patrolling the canyon' },
       { src: '/shots/echotide-v3-desktop-dash-trail.webp', caption: 'v3: Dash with speed streaks and camera kick' },
@@ -157,6 +161,20 @@ export const games: Game[] = [
       { src: '/shots/echotide-cosmic.webp', caption: 'Cosmic scale — Ocean Planet & Star (1.4M km)' },
     ],
     changelog: [
+      {
+        version: 'v4.0',
+        state: 'Shipped',
+        date: 'Dec 27, 2026',
+        notes: [
+          'Right-side creature history updates live whenever you become something, marks the form you are, and a click returns you to an earlier one; on phones it is a pill that opens',
+          'Wild hunting: sharks, orcas, gulls and giant squid hunt now and then, with cooldowns so it is not constant; prey flees, schools scatter, octopus and squid ink, crabs hide',
+          'Orca pod defense: bite a calf and the adults sound the alarm, block, flank and ram until you leave or are driven off',
+          'Graphics: swaying sunbeams, sharper two-layer caustics, water that darkens with depth, glowing plankton, leafy kelp, tiered corals, wet-skin shine and opening jaws',
+          'Hunters bite or lash with F (dash into prey also strikes); rise moved to T, and F still rises for anything that does not hunt',
+          'Built by Claude Opus 5.6 Medium in 2 h 4 min 40 s (Dec 26 11:31 PM – Dec 27 1:36 AM PT); 60/60 Playwright tests (49 existing + 11 new)',
+          'Claude usage: session 4% before, 0% after (the 5-hour window reset at 12:50 AM PT); weekly stayed at 6%',
+        ],
+      },
       {
         version: 'v3.0',
         state: 'Shipped',
@@ -380,12 +398,21 @@ export const games: Game[] = [
 
 export const kpis: Kpi[] = [
   { value: String(games.length), label: 'Live Playable Games' },
-  { value: '0', label: 'Active Builds', detail: 'ECHOTIDE v3 shipped' },
+  { value: '0', label: 'Active Builds', detail: 'ECHOTIDE v4 shipped' },
   { value: '41 / 41', label: 'Live Playwright Tests Passing', detail: 'Wave 2 3D worlds' },
   { value: '6%', label: 'Claude Weekly Usage', detail: 'Massive runway' },
 ]
 
 export const queue: QueueItem[] = [
+  {
+    id: 'echotide-v4',
+    name: 'ECHOTIDE v4 Ecosystem & Graphics',
+    status: 'v4 Live',
+    tone: 'live',
+    model: OPUS,
+    summary:
+      'Live right-side creature history, wildlife that hunts and defends like the wild (including orca pod defense of a calf), and a graphics and atmosphere upgrade.',
+  },
   {
     id: 'echotide-v3',
     name: 'ECHOTIDE v3 Upgrade',
@@ -415,6 +442,16 @@ export const queue: QueueItem[] = [
 
 /** Newest first. */
 export const feed: FeedEntry[] = [
+  {
+    id: 'echotide-v4-live',
+    title: 'ECHOTIDE v4 live',
+    detail:
+      'Live creature history, wild hunting and orca pod defense, and upgraded ocean light, reef and creature detail. Built by Claude Opus 5.6 Medium in 2 h 5 min; 60/60 Playwright.',
+    date: 'Dec 27, 2026',
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://echotide-dolphin.vercel.app',
+  },
   {
     id: 'echotide-v3-live',
     title: 'ECHOTIDE v3 live',
@@ -502,8 +539,8 @@ export const modelUsage: ModelUsage[] = [
     name: OPUS,
     role: 'Primary Builder',
     meters: [
-      { label: 'Session', usedPercent: 4, value: '4% used', note: 'Resets 12:50 AM PT' },
-      { label: 'Weekly', usedPercent: 6, value: '6% used', note: 'Resets Jan 1, 9:00 AM PT' },
+      { label: 'Session', usedPercent: 0, value: '0% used', note: 'After v4; window reset at 12:50 AM PT (4% before). Resets 5:50 AM PT' },
+      { label: 'Weekly', usedPercent: 6, value: '6% used', note: 'Unchanged across the v4 build. Resets Jan 1, 9:00 AM PT' },
     ],
   },
   {
