@@ -1,0 +1,505 @@
+/**
+ * Single source of truth for the hub. Each hourly iteration should only need to
+ * edit this file (plus drop any new screenshots into public/shots/) and redeploy.
+ */
+
+export type GameCategory = '3D & Scale Worlds' | 'Grocery Games'
+export type Filter = 'All' | GameCategory | 'Active & Backlog'
+
+/** Drives the status dot: live = emerald, building = pulsing cyan, scheduled/queued = amber. */
+export type Tone = 'live' | 'building' | 'scheduled' | 'queued'
+
+export type GameIcon = 'cart' | 'store' | 'bag' | 'shelves' | 'headset'
+
+export interface Screenshot {
+  src: string
+  caption: string
+}
+
+export interface ChangelogEntry {
+  version: string
+  state: 'Shipped' | 'Building'
+  date: string
+  notes: string[]
+}
+
+interface GameBase {
+  id: string
+  name: string
+  summary: string
+  liveUrl: string
+  repoUrl: string
+  category: GameCategory
+  /** True when the game should also appear under the "Active & Backlog" filter. */
+  active?: boolean
+  status: string
+  tone: Tone
+  model: string
+  /** Newest version first. */
+  changelog: ChangelogEntry[]
+}
+
+/** Large card with a screenshot carousel and build metrics. */
+export interface FlagshipGame extends GameBase {
+  kind: 'flagship'
+  playwright: string
+  bundle: string
+  buildTime: string
+  screenshots: Screenshot[]
+}
+
+/** Smaller card with an icon banner, for games without screenshots yet. */
+export interface CompactGame extends GameBase {
+  kind: 'compact'
+  icon: GameIcon
+  gradient: [from: string, to: string]
+}
+
+export type Game = FlagshipGame | CompactGame
+
+export interface QueueItem {
+  id: string
+  name: string
+  status: string
+  tone: Tone
+  model?: string
+  summary: string
+}
+
+export interface FeedEntry {
+  id: string
+  title: string
+  detail: string
+  date: string
+  label: string
+  tone: Tone
+  url?: string
+}
+
+export interface UsageMeter {
+  label: string
+  /** 0-100. The bar always shows quota USED. */
+  usedPercent: number
+  /** Text beside the bar, e.g. "18% used" or "93% remaining". */
+  value: string
+  note?: string
+}
+
+export interface ModelUsage {
+  id: string
+  name: string
+  role?: string
+  meters: UsageMeter[]
+  /** For services without a measured quota. */
+  statusText?: string
+  detail?: string
+}
+
+export interface Kpi {
+  value: string
+  label: string
+  detail?: string
+}
+
+const OPUS = 'Claude Opus 5.6 Medium'
+const GEMINI = 'Gemini 4 Carbon High'
+const TODAY = 'Dec 26, 2026'
+
+export const site = {
+  title: "Mo's Games & Side Projects Hub",
+  subtitle:
+    'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
+  lastUpdated: 'Dec 26, 2026 · 5:15 PM PT',
+  missionControl: {
+    label: 'Don Howard Mission Control',
+    url: 'https://donhoward-mission-control.vercel.app',
+  },
+}
+
+/** Set to null when nothing is building; the banner hides itself. */
+export const activeBuild: {
+  name: string
+  status: string
+  model: string
+  features: string[]
+} | null = {
+  name: 'ECHOTIDE v2',
+  status: 'Currently Building',
+  model: OPUS,
+  features: [
+    'Dolphin breach flips & acrobatics',
+    'Killer whale pods',
+    'Sharks',
+    'Seamless ocean-to-land transitions',
+    'Insects',
+    'Flying birds',
+    'Multi-country globe travel',
+    'Silky mobile & desktop controls',
+  ],
+}
+
+export const filters: Filter[] = ['All', '3D & Scale Worlds', 'Grocery Games', 'Active & Backlog']
+
+export const games: Game[] = [
+  {
+    kind: 'flagship',
+    id: 'echotide',
+    name: 'ECHOTIDE',
+    summary:
+      'Swim as a dolphin, become the creatures you meet, and travel 7 playable scales from a 1.4M km star down to a 0.3 nm atom.',
+    liveUrl: 'https://echotide-dolphin.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/echotide-dolphin',
+    category: '3D & Scale Worlds',
+    active: true,
+    status: 'v1 Live · v2 Building',
+    tone: 'building',
+    model: OPUS,
+    playwright: '18/18 Live',
+    bundle: '209.17 kB gzip',
+    buildTime: '~90 min',
+    screenshots: [
+      { src: '/shots/echotide-dolphin.webp', caption: 'Dolphin over sunlit reef (v1)' },
+      { src: '/shots/echotide-crab.webp', caption: 'Reef crab looking up at the dolphin you left behind' },
+      { src: '/shots/echotide-atom.webp', caption: 'Atomic scale (0.3 nm) zoom' },
+      { src: '/shots/echotide-cosmic.webp', caption: 'Cosmic scale — Ocean Planet & Star (1.4M km)' },
+    ],
+    changelog: [
+      {
+        version: 'v2.0',
+        state: 'Building',
+        date: TODAY,
+        notes: [
+          'Dolphin breach flips & acrobatic tricks',
+          'Killer whale pods and sharks',
+          'Seamless ocean-to-land transitions',
+          'Insects and flying birds',
+          'Multi-country globe travel',
+          'Silky mobile & desktop controls',
+        ],
+      },
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: [
+          '7 playable scales: Star 1.4M km ↔ Ocean Planet ↔ Humpback Whale ↔ Dolphin ↔ Reef Crab ↔ Plankton ↔ Atom 0.3 nm',
+          'In-world creature possession (E / reticle)',
+          'Autonomous left-behind creatures',
+          'Cinematic 3/4 breach camera',
+          'Procedural Web Audio',
+          '42 modules, 18/18 live Playwright tests',
+        ],
+      },
+    ],
+  },
+  {
+    kind: 'flagship',
+    id: 'thunderseed',
+    name: 'THUNDERSEED',
+    summary: 'Fly from a 20 km stormfront down to 1 nm and back again in one continuous, zero-cut zoom.',
+    liveUrl: 'https://thunderseed-stormflight.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/thunderseed-stormflight',
+    category: '3D & Scale Worlds',
+    status: 'v1 Live',
+    tone: 'live',
+    model: OPUS,
+    playwright: '14/14 Passing',
+    bundle: '~200 kB gzip',
+    buildTime: '~57 min',
+    screenshots: [
+      { src: '/shots/thunderseed-opening.webp', caption: 'Stormfront opening canopy (20 km scale)' },
+      { src: '/shots/thunderseed-liquid.webp', caption: 'Droplet & liquid-scale flight' },
+      { src: '/shots/thunderseed-return.webp', caption: 'Continuous zoom-out return to storm' },
+    ],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: [
+          '7 continuous zero-cut scale layers (20 km stormfront → 1 nm and back)',
+          'Three.js/WebGL2 custom shaders',
+          'Procedural Web Audio',
+          '14/14 Playwright passing',
+        ],
+      },
+    ],
+  },
+  {
+    kind: 'flagship',
+    id: 'the-last-print',
+    name: 'THE LAST PRINT',
+    summary: 'Explore a living Japanese woodblock inkworld across 7 continuous scales, from 2 km down to 10 nm.',
+    liveUrl: 'https://the-last-print-inkworld.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/the-last-print-inkworld',
+    category: '3D & Scale Worlds',
+    status: 'v1 Live',
+    tone: 'live',
+    model: OPUS,
+    playwright: '9/9 Passing',
+    bundle: '73 kB gzip',
+    buildTime: '~68 min',
+    screenshots: [
+      { src: '/shots/lastprint-opening.webp', caption: 'Living woodblock ukiyo-e province (2 km scale)' },
+      { src: '/shots/lastprint-fibers.webp', caption: 'Paper fiber puzzles inside the brushstroke' },
+      { src: '/shots/lastprint-bloom.webp', caption: 'The Bloom & signed woodblock export' },
+    ],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: [
+          '7 continuous scale layers (2 km → 10 nm) on a living Japanese woodblock inkworld',
+          'Fiber puzzles and pigment garden',
+          'Binding seal & The Bloom',
+          'Adaptive pentatonic audio',
+          'Signed PNG export',
+          '9/9 Playwright passing',
+        ],
+      },
+    ],
+  },
+  {
+    kind: 'compact',
+    id: 'checkout-vr',
+    name: 'Checkout VR',
+    summary: 'WebXR, desktop, and touch first-person 3D grocery checkout lane simulator.',
+    liveUrl: 'https://checkout-vr.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/checkout-vr',
+    category: 'Grocery Games',
+    status: 'Live',
+    tone: 'live',
+    model: OPUS,
+    icon: 'headset',
+    gradient: ['#0e4a5c', '#0f2338'],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: ['First-person 3D checkout lane live for WebXR, desktop, and touch'],
+      },
+    ],
+  },
+  {
+    kind: 'compact',
+    id: 'store-shift-tycoon',
+    name: 'Store Shift Tycoon',
+    summary: '2.5D isometric live grocery store shift management & operations tycoon.',
+    liveUrl: 'https://store-shift-tycoon.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/store-shift-tycoon',
+    category: 'Grocery Games',
+    status: 'Live',
+    tone: 'live',
+    model: OPUS,
+    icon: 'store',
+    gradient: ['#5a4212', '#1c2030'],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: ['2.5D isometric store shift management & operations tycoon live'],
+      },
+    ],
+  },
+  {
+    kind: 'compact',
+    id: 'bag-rush-mobile',
+    name: 'Bag Rush Mobile',
+    summary: 'Mobile-first fast-paced grocery bagging arcade game tuned for touch play.',
+    liveUrl: 'https://bag-rush-mobile.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/bag-rush-mobile',
+    category: 'Grocery Games',
+    status: 'Live',
+    tone: 'live',
+    model: OPUS,
+    icon: 'bag',
+    gradient: ['#0f5144', '#10212f'],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: ['Touch-tuned grocery bagging arcade game live'],
+      },
+    ],
+  },
+  {
+    kind: 'compact',
+    id: 'grocery-shift-opus',
+    name: 'Grocery Shift (Opus)',
+    summary: '3D supermarket simulator for phone, desktop, and VR (Opus 5.6 Medium benchmark build).',
+    liveUrl: 'https://grocery-shift-opus.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/grocery-shift-opus',
+    category: 'Grocery Games',
+    status: 'Live · Benchmark',
+    tone: 'live',
+    model: OPUS,
+    icon: 'cart',
+    gradient: ['#5b2f26', '#1b1f2e'],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: ['Opus 5.6 Medium benchmark build live for phone, desktop, and VR'],
+      },
+    ],
+  },
+  {
+    kind: 'compact',
+    id: 'grocery-shift-gemini',
+    name: 'Grocery Shift (Gemini)',
+    summary: '3D supermarket simulator for phone, desktop, and WebXR (Gemini 4 Carbon High benchmark build).',
+    liveUrl: 'https://grocery-shift-gemini.vercel.app',
+    repoUrl: 'https://github.com/donhowardpainting/grocery-shift-gemini',
+    category: 'Grocery Games',
+    status: 'Live · Benchmark',
+    tone: 'live',
+    model: GEMINI,
+    icon: 'shelves',
+    gradient: ['#25407a', '#131c30'],
+    changelog: [
+      {
+        version: 'v1.0',
+        state: 'Shipped',
+        date: TODAY,
+        notes: ['Gemini 4 Carbon High benchmark build live for phone, desktop, and WebXR'],
+      },
+    ],
+  },
+]
+
+export const kpis: Kpi[] = [
+  { value: String(games.length), label: 'Live Playable Games' },
+  { value: '1', label: 'Active Build', detail: 'ECHOTIDE v2' },
+  { value: '41 / 41', label: 'Live Playwright Tests Passing', detail: 'Wave 2 3D worlds' },
+  { value: '5%', label: 'Claude Weekly Usage', detail: 'Massive runway' },
+]
+
+export const queue: QueueItem[] = [
+  {
+    id: 'echotide-v2',
+    name: 'ECHOTIDE v2 Upgrade',
+    status: 'Building Now',
+    tone: 'building',
+    model: OPUS,
+    summary:
+      'Dolphin flips, orca pods, sharks, ocean-to-land & insects, flying birds, multi-country globe travel, fluid mobile controls.',
+  },
+  {
+    id: 'hourly-loop',
+    name: "Tonight's Hourly Shift Upgrade Loop (through 11:00 PM PT)",
+    status: 'Active Schedule',
+    tone: 'scheduled',
+    summary:
+      'Hourly critique, iterate, Playwright verify, Vercel deploy, dashboard update, and email summary to Mo.',
+  },
+  {
+    id: 'higgsfield-pipeline',
+    name: 'Higgsfield Unlimited Generations Pipeline',
+    status: 'Audit Queued',
+    tone: 'queued',
+    summary:
+      'Check recent chats and Higgsfield setup to put unlimited generations to work for game trailers & social clips.',
+  },
+]
+
+/** Newest first. */
+export const feed: FeedEntry[] = [
+  {
+    id: 'hourly-cadence',
+    title: 'Hourly upgrade cadence',
+    detail: 'Critique, iterate, verify, deploy, and update this dashboard every hour through 11:00 PM PT.',
+    date: 'Tonight',
+    label: 'Scheduled',
+    tone: 'scheduled',
+  },
+  {
+    id: 'hub-v1',
+    title: "Mo's Games Hub v1.0 launch",
+    detail: 'All 8 live games, screenshots, changelogs, active builds, and model usage in one place.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+  },
+  {
+    id: 'echotide-v2-kickoff',
+    title: 'ECHOTIDE v2 kicked off',
+    detail: 'Breach flips, killer whale pods, sharks, ocean-to-land transitions, and globe travel now in build.',
+    date: TODAY,
+    label: 'Building',
+    tone: 'building',
+  },
+  {
+    id: 'echotide-v1',
+    title: 'ECHOTIDE v1.0 live',
+    detail: '7 playable scales with in-world creature possession. 18/18 live Playwright tests.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://echotide-dolphin.vercel.app',
+  },
+  {
+    id: 'last-print-v1',
+    title: 'THE LAST PRINT v1.0 live',
+    detail: '7 continuous scale layers on a living woodblock inkworld. 9/9 Playwright passing.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://the-last-print-inkworld.vercel.app',
+  },
+  {
+    id: 'thunderseed-v1',
+    title: 'THUNDERSEED v1.0 live',
+    detail: '7 zero-cut scale layers from a 20 km stormfront to 1 nm and back. 14/14 Playwright passing.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://thunderseed-stormflight.vercel.app',
+  },
+  {
+    id: 'grocery-wave',
+    title: 'Grocery Store Games 5-game wave live',
+    detail: 'Checkout VR, Store Shift Tycoon, Bag Rush Mobile, Grocery Shift (Opus), and Grocery Shift (Gemini).',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+  },
+]
+
+export const modelUsage: ModelUsage[] = [
+  {
+    id: 'claude',
+    name: OPUS,
+    role: 'Primary Builder',
+    meters: [
+      { label: 'Session', usedPercent: 18, value: '18% used', note: 'Resets 7:10 PM PT' },
+      { label: 'Weekly', usedPercent: 5, value: '5% used', note: 'Resets Jan 1, 9:00 AM PT' },
+    ],
+  },
+  {
+    id: 'codex',
+    name: 'Codex GPT 6.3 Astra Light',
+    role: 'Review Reserve',
+    meters: [
+      { label: '5h window', usedPercent: 30, value: '30% used' },
+      { label: 'Weekly', usedPercent: 11, value: '11% used' },
+    ],
+  },
+  {
+    id: 'gemini',
+    name: GEMINI,
+    role: 'Secondary Reserve',
+    meters: [{ label: 'Weekly', usedPercent: 7, value: '93% remaining', note: '7% used' }],
+  },
+  {
+    id: 'higgsfield',
+    name: 'Higgsfield Generations',
+    meters: [],
+    statusText: "Ready for Tonight's Audit",
+    detail: 'Unlimited generations slot for game teasers & viral clips.',
+  },
+]
