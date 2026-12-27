@@ -109,7 +109,7 @@ export const site = {
   title: "Mo's Games & Side Projects Hub",
   subtitle:
     'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
-  lastUpdated: 'Dec 26, 2026 · 5:25 PM PT',
+  lastUpdated: 'Dec 26, 2026 · 7:10 PM PT',
   missionControl: {
     label: 'Don Howard Mission Control',
     url: 'https://donhoward-mission-control.vercel.app',
@@ -122,21 +122,7 @@ export const activeBuild: {
   status: string
   model: string
   features: string[]
-} | null = {
-  name: 'ECHOTIDE v2',
-  status: 'Currently Building',
-  model: OPUS,
-  features: [
-    'Dolphin breach flips & acrobatics',
-    'Killer whale pods',
-    'Sharks',
-    'Seamless ocean-to-land transitions',
-    'Insects',
-    'Flying birds',
-    'Multi-country globe travel',
-    'Silky mobile & desktop controls',
-  ],
-}
+} | null = null
 
 export const filters: Filter[] = ['All', '3D & Scale Worlds', 'Grocery Games', 'Active & Backlog']
 
@@ -146,18 +132,21 @@ export const games: Game[] = [
     id: 'echotide',
     name: 'ECHOTIDE',
     summary:
-      'Swim as a dolphin, become the creatures you meet, and travel 7 playable scales from a 1.4M km star down to a 0.3 nm atom.',
+      'Swim as a dolphin, pull off breach flips and tricks, become orcas, sharks, birds and butterflies, and travel 7 playable scales across 5 countries from a 1.4M km star down to a 0.3 nm atom.',
     liveUrl: 'https://echotide-dolphin.vercel.app',
     repoUrl: 'https://github.com/donhowardpainting/echotide-dolphin',
     category: '3D & Scale Worlds',
     active: true,
-    status: 'v1 Live · v2 Building',
-    tone: 'building',
+    status: 'v2 Live',
+    tone: 'live',
     model: OPUS,
-    playwright: '18/18 Live',
-    bundle: '209.17 kB gzip',
-    buildTime: '~90 min',
+    playwright: '33/33 Local · Live 200, 0 errors',
+    bundle: '236.27 kB gzip',
+    buildTime: 'v2 ~1 h 44 min',
     screenshots: [
+      { src: '/shots/echotide-v2-flip.webp', caption: 'v2: Dolphin backflip over the Bahamas island and lighthouse' },
+      { src: '/shots/echotide-v2-orca.webp', caption: 'v2: Orca pod with calf, with a shark passing behind' },
+      { src: '/shots/echotide-v2-planet.webp', caption: 'v2: Ocean Planet beacons for Bahamas, Japan, Norway, Brazil and Australia' },
       { src: '/shots/echotide-dolphin.webp', caption: 'Dolphin over sunlit reef (v1)' },
       { src: '/shots/echotide-crab.webp', caption: 'Reef crab looking up at the dolphin you left behind' },
       { src: '/shots/echotide-atom.webp', caption: 'Atomic scale (0.3 nm) zoom' },
@@ -166,15 +155,16 @@ export const games: Game[] = [
     changelog: [
       {
         version: 'v2.0',
-        state: 'Building',
+        state: 'Shipped',
         date: TODAY,
         notes: [
-          'Dolphin breach flips & acrobatic tricks',
-          'Killer whale pods and sharks',
-          'Seamless ocean-to-land transitions',
-          'Insects and flying birds',
-          'Multi-country globe travel',
-          'Silky mobile & desktop controls',
+          'Dolphin flips & breach tricks: backflip, frontflip, barrel roll, 360 and corkscrew, chainable',
+          'Orca pods with a calf, plus patrolling sharks, all possessable',
+          'Seamless coastal island with meadow, palms and landmarks',
+          'Flying seabirds and macaws, plus butterflies and dragonflies on land',
+          '5 playable countries from the Ocean Planet: Bahamas, Japan, Norway, Brazil, Australia',
+          'Silky desktop steering and mobile touch controls (floating thumbstick, right-side look)',
+          'Built by Claude Opus 5.6 Medium in ~1 h 44 min (5:11–6:55 PM PT); 33/33 Playwright tests, 0 console errors',
         ],
       },
       {
@@ -374,7 +364,7 @@ export const games: Game[] = [
 
 export const kpis: Kpi[] = [
   { value: String(games.length), label: 'Live Playable Games' },
-  { value: '1', label: 'Active Build', detail: 'ECHOTIDE v2' },
+  { value: '0', label: 'Active Builds', detail: 'ECHOTIDE v2 shipped' },
   { value: '41 / 41', label: 'Live Playwright Tests Passing', detail: 'Wave 2 3D worlds' },
   { value: '5%', label: 'Claude Weekly Usage', detail: 'Massive runway' },
 ]
@@ -383,8 +373,8 @@ export const queue: QueueItem[] = [
   {
     id: 'echotide-v2',
     name: 'ECHOTIDE v2 Upgrade',
-    status: 'Building Now',
-    tone: 'building',
+    status: 'v2 Live',
+    tone: 'live',
     model: OPUS,
     summary:
       'Dolphin flips, orca pods, sharks, ocean-to-land & insects, flying birds, multi-country globe travel, fluid mobile controls.',
@@ -418,6 +408,16 @@ export const feed: FeedEntry[] = [
     tone: 'scheduled',
   },
   {
+    id: 'echotide-v2-live',
+    title: 'ECHOTIDE v2 live',
+    detail:
+      'Dolphin flips & breach tricks, orca pods & sharks, coastal island with birds & insects, 5 playable countries, silky desktop + mobile touch. Built by Claude Opus 5.6 Medium; 33/33 Playwright.',
+    date: TODAY,
+    label: 'Shipped',
+    tone: 'live',
+    url: 'https://echotide-dolphin.vercel.app',
+  },
+  {
     id: 'hub-v1',
     title: "Mo's Games Hub v1.0 launch",
     detail: 'All 8 live games, screenshots, changelogs, active builds, and model usage in one place.',
@@ -428,10 +428,10 @@ export const feed: FeedEntry[] = [
   {
     id: 'echotide-v2-kickoff',
     title: 'ECHOTIDE v2 kicked off',
-    detail: 'Breach flips, killer whale pods, sharks, ocean-to-land transitions, and globe travel now in build.',
+    detail: 'Breach flips, killer whale pods, sharks, ocean-to-land transitions, and globe travel. Shipped as v2 the same evening.',
     date: TODAY,
-    label: 'Building',
-    tone: 'building',
+    label: 'Done',
+    tone: 'live',
   },
   {
     id: 'echotide-v1',
