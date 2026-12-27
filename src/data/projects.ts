@@ -109,7 +109,7 @@ export const site = {
   title: "Mo's Games & Side Projects Hub",
   subtitle:
     'Playable worlds, verified screenshots, changelogs, and AI build velocity — tuned for 1-tap phone check-ins.',
-  lastUpdated: 'Dec 26, 2026 · 10:00 PM PT',
+  lastUpdated: 'Dec 26, 2026 · 10:55 PM PT',
   missionControl: {
     label: 'Don Howard Mission Control',
     url: 'https://donhoward-mission-control.vercel.app',
@@ -398,10 +398,10 @@ export const queue: QueueItem[] = [
   {
     id: 'hourly-loop',
     name: "Tonight's Hourly Shift Upgrade Loop (through 11:00 PM PT)",
-    status: 'Active Schedule',
-    tone: 'scheduled',
+    status: 'Wrapped 11 PM',
+    tone: 'live',
     summary:
-      'Hourly critique, iterate, Playwright verify, Vercel deploy, dashboard update, and email summary to Mo.',
+      'Tonight shipped ECHOTIDE v2 (7:08 PM) and v3 (9:56 PM) from Mo’s notes, both verified with Playwright and deployed. Loop ended at 11 PM PT.',
   },
   {
     id: 'higgsfield-pipeline',
@@ -427,11 +427,11 @@ export const feed: FeedEntry[] = [
   },
   {
     id: 'hourly-cadence',
-    title: 'Hourly upgrade cadence',
-    detail: 'Critique, iterate, verify, deploy, and update this dashboard every hour through 11:00 PM PT.',
-    date: 'Tonight',
-    label: 'Scheduled',
-    tone: 'scheduled',
+    title: 'Evening upgrade loop wrapped',
+    detail: 'ECHOTIDE v2 and v3 shipped tonight from Mo’s notes. Hourly loop ended at 11:00 PM PT.',
+    date: TODAY,
+    label: 'Done',
+    tone: 'live',
   },
   {
     id: 'echotide-v2-live',
